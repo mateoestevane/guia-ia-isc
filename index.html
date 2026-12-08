@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de IA para ISC</title>
+<meta name="claude:search" content="Guía para estudiantes de Ingeniería en Sistemas Computacionales sobre cómo usar la IA generativa como herramienta de aprendizaje y no como sustituto. Incluye un espectro de usos, pasos para programar con IA, prompts para copiar, una lista de señales de dependencia, una explicación de los modelos de IA de frontera y un selector para elegir qué modelo usar. Página oscura azul marino con acentos celeste y rosa, estilo manual o folleto educativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
+<style>
+/* VOICE everyday: una guía de estudio clara, directa, en voz de estudiante
+   IDEA un folleto o lámina de atlas: todo se ordena sobre un mismo eje, de "la IA piensa por ti" a "tú piensas"
+   PICTURE el espectro de uso: una barra horizontal de rosa a celeste con siete usos reales colocados en ella
+   COLOUR fondo azul marino #0a2540 en ambos temas, celeste #8fd3ff para lo que ayuda, rosa #ff5c8a para lo que estorba, blanco
+   TYPE Hanken Grotesk 300 grande para títulos + Hanken Grotesk para texto
+   LAYOUT franja superior con título y espectro a todo lo ancho; secciones en franjas debajo; en teléfono el espectro se vuelve vertical */
+:root{color-scheme:dark;--bg:#0a2540;--band:#0d2d4d;--panel:#123862;--line:#24507e;--ink:#eef6ff;--mut:#b4cbe2;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",Arial,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:19px;color:var(--mut);max-width:62ch}
+.mut{color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.who{font-size:14px;color:var(--mut);text-align:right}
+/* espectro */
+.spec{position:relative;height:330px;margin-top:28px}
+.axis{position:absolute;left:0;right:0;top:158px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--pink),#c88ad0 50%,var(--sky))}
+.end{position:absolute;top:184px;font-weight:600;font-size:15px}
+.end.l{left:0;color:var(--pink)}.end.r{right:0;color:var(--sky);text-align:right}
+.it{position:absolute;width:150px;margin-left:-75px;text-align:center;font-size:14px;line-height:1.3}
+.it .dot{position:absolute;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid var(--bg)}
+.it .stem{position:absolute;left:50%;width:2px;margin-left:-1px;background:var(--line)}
+.it.up{top:0;height:165px}.it.up .lab{position:absolute;bottom:62px;left:0;right:0}.it.up .stem{bottom:6px;height:52px}.it.up .dot{bottom:-11px}
+.it.dn{top:156px;height:170px}.it.dn .lab{position:absolute;top:66px;left:0;right:0}.it.dn .stem{top:12px;height:50px}.it.dn .dot{top:-2px}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 8px}
+.it:first-of-type .lab,.it:nth-of-type(2) .lab{border-color:color-mix(in srgb,var(--pink) 55%,var(--line))}
+.zone{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:6px}
+.zone div{padding-top:10px;border-top:3px solid}
+.zone .z1{border-color:var(--pink)}.zone .z2{border-color:var(--sky)}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,black);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--sky);outline:none}
+@media(max-width:900px){.nav{position:static}}
+/* tablas */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:15px}
+th.si{color:var(--sky)}th.no{color:var(--pink)}
+/* pasos */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--sky);color:var(--bg);font-weight:700;display:grid;place-items:center}
+/* prompts */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card q{display:block;quotes:none;font-size:16px}
+.card .k{font-size:14px;color:var(--sky);font-weight:600}
+button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--sky)}button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.card button{align-self:flex-start;margin-top:auto}
+/* señales */
+.checks{list-style:none;margin:0;padding:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--pink)}
+.meter{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.big{font-size:clamp(44px,6vw,64px);font-weight:300;line-height:1}
+.bar{height:12px;border-radius:6px;background:var(--bg);margin:14px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sky);transition:width .3s}
+/* modelos */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 8px}
+.tier{border-top:3px solid var(--sky);padding-top:12px}
+.tier .sz{display:flex;align-items:flex-end;gap:4px;height:46px;margin-bottom:8px}
+.tier .sz span{width:14px;background:var(--sky);border-radius:3px 3px 0 0;opacity:.9}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.picker button[aria-pressed=true]{background:var(--sky);color:var(--bg);border-color:var(--sky);font-weight:600}
+.rec{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:10px;padding:18px 20px}
+.rec h3{font-size:21px}
+.rec .warn{color:var(--pink)}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
+@media(max-width:760px){.two,.zone{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}.top{grid-template-columns:1fr}.who{text-align:left}}
+@media(max-width:600px){
+ .spec{height:auto;margin-top:20px;padding-left:28px}
+ .axis{top:0;bottom:0;left:6px;right:auto;width:10px;height:auto;background:linear-gradient(180deg,var(--pink),#c88ad0 50%,var(--sky))}
+ .end{position:static;display:block;margin:0 0 8px}.end.r{text-align:left;margin:8px 0 0}
+ .it{position:relative;left:auto!important;top:auto;width:auto;height:auto!important;margin:0 0 8px;text-align:left}
+ .it .lab{position:static!important}.it .stem{display:none}
+ .it .dot{left:-22px;top:50%!important;bottom:auto!important;margin:-9px 0 0}
+ table{font-size:14px}th,td{padding:8px 6px}
+}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>La IA generativa como herramienta de aprendizaje en ISC</h1>
+<p class="lead">La IA ayuda a aprender cuando la usas para entender, y estorba cuando la usas para que haga el trabajo. Esta guía te dice cómo quedarte del lado bueno y qué modelo usar para cada cosa.</p>
+</div>
+</div>
+<div class="spec" id="spec" aria-label="Espectro de usos de la IA, de sustituto a apoyo">
+<div class="axis"></div>
+<span class="end l">La IA piensa por ti</span>
+<span class="end r">Tú piensas, la IA te guía</span>
+</div>
+<div class="zone">
+<div class="z1"><h3>Sustituto</h3><p class="mut">Sacas la tarea rápido, pero no aprendes. En un experimento, quienes practicaron así sacaron 17% menos en el examen sin IA (Bastani et al., 2025).</p></div>
+<div class="z2"><h3>Apoyo</h3><p class="mut">Tardas un poco más, pero lo que entregas es tuyo. Usada así, la IA no deja peor a los principiantes, y a veces los deja mejor (Kazemitabaar et al., 2023).</p></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Secciones"><div class="scroll">
+<a href="#regla">La regla</a><a href="#pasos">Paso a paso</a><a href="#prompts">Prompts</a><a href="#senales">Señales</a><a href="#modelos">Modelos de frontera</a><a href="#elegir">Qué modelo usar</a><a href="#docentes">Para docentes</a><a href="#fuentes">Fuentes</a>
+</div></nav>
+
+<section class="band" id="regla"><div class="wrap">
+<h2>Si puedes rehacerlo sin la IA, la usaste bien</h2>
+<p class="mut">Es la regla que resume todo. Si al final puedes explicar y volver a hacer lo que entregaste sin abrir la IA, aprendiste. Si no, la IA hizo el trabajo.</p>
+<div class="tw"><table>
+<thead><tr><th class="si">Úsala para</th><th class="no">Evita usarla para</th></tr></thead>
+<tbody id="regla-t"></tbody>
+</table></div>
+</div></section>
+
+<section class="band alt" id="pasos"><div class="wrap two">
+<div>
+<h2>Cómo usarla en una práctica de programación</h2>
+<p class="mut">Seis pasos para que la IA te ayude sin quitarte la parte donde se aprende: intentar, equivocarte y entender por qué.</p>
+<p class="small">La IA también se equivoca, y con mucha seguridad. Verifica lo que te dice con la documentación oficial o corriendo el código.</p>
+</div>
+<ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band" id="prompts"><div class="wrap">
+<h2>Prompts que convierten a la IA en tutor</h2>
+<p class="mut">La diferencia está en cómo le pides las cosas. Copia uno, cambia lo que está entre corchetes y pégalo en cualquier chat.</p>
+<div class="grid" id="pr"></div>
+</div></section>
+
+<section class="band alt" id="senales"><div class="wrap two">
+<div>
+<h2>Señales de que estás dependiendo demasiado</h2>
+<p class="mut">Marca las que te pasan. Con la IA es fácil creer que entiendes más de lo que entiendes; los investigadores le llaman ilusión de competencia (Prather et al., 2024).</p>
+<ul class="checks" id="checks"></ul>
+</div>
+<div class="meter" aria-live="polite">
+<div class="big" id="cnt">0 de 5</div>
+<div class="bar"><i id="barfill"></i></div>
+<p id="verdict">Marca las señales que te pasan.</p>
+<p class="small">Prueba rápida: cierra la IA y vuelve a resolver desde cero el último ejercicio que entregaste.</p>
+</div>
+</div></section>
+
+<section class="band" id="modelos"><div class="wrap">
+<h2>Qué es un modelo de frontera</h2>
+<p>Los <b>modelos de frontera</b> son los modelos de IA más capaces que existen en un momento dado. Los entrenan pocos laboratorios, sobre todo Anthropic, OpenAI y Google, con DeepSeek y otros muy cerca. Cambian cada pocos meses: el mejor de hoy no será el mejor el próximo semestre.</p>
+<p class="mut">Cada empresa ofrece su modelo en varios tamaños. No siempre necesitas el más grande.</p>
+<div class="tiers">
+<div class="tier"><div class="sz"><span style="height:30%"></span></div><h3>Rápido y ligero</h3><p class="mut">Responde al instante y es barato o gratis. Bien para dudas sencillas, resúmenes y explicaciones cortas.</p></div>
+<div class="tier"><div class="sz"><span style="height:30%"></span><span style="height:65%"></span></div><h3>Equilibrado</h3><p class="mut">El que trae por defecto la mayoría de los chats. Sirve para casi todo lo de la carrera.</p></div>
+<div class="tier"><div class="sz"><span style="height:30%"></span><span style="height:65%"></span><span style="height:100%"></span></div><h3>El más capaz</h3><p class="mut">Para problemas difíciles, proyectos grandes y código complejo. Más lento, y en la versión gratis tiene pocos usos al día.</p></div>
+</div>
+<h3 style="margin-top:28px">Los principales, a diciembre de 2026</h3>
+<div class="tw"><table>
+<thead><tr><th>Empresa y app</th><th>Modelos</th><th>En qué destaca</th><th>Cómo lo usas</th></tr></thead>
+<tbody id="fam"></tbody>
+</table></div>
+<p class="small">Los nombres y versiones cambian rápido. Antes de elegir, revisa una tabla comparativa actualizada como <a href="https://lmarena.ai">LMArena</a> o <a href="https://artificialanalysis.ai">Artificial Analysis</a>.</p>
+<h3 style="margin-top:28px">Dos opciones que vale la pena conocer</h3>
+<div class="two">
+<div><p><b>Modo de razonamiento.</b> Muchos chats tienen un botón tipo “pensar” o “razonar”. El modelo se toma más tiempo antes de contestar y se equivoca menos en lógica, matemáticas y algoritmos. Úsalo para problemas difíciles, no para todo.</p></div>
+<div><p><b>Modelos abiertos.</b> Llama, Qwen o DeepSeek se pueden descargar y correr en tu computadora con programas como Ollama o LM Studio. Son menos capaces que los de frontera, pero funcionan sin internet y tus datos no salen de tu máquina.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="elegir"><div class="wrap">
+<h2>Qué modelo usar según lo que necesitas</h2>
+<p class="mut">Elige tu situación. Para casi todo lo de la escuela basta con la versión gratis de cualquier chat; lo que más cambia el resultado es cómo lo usas.</p>
+<div class="picker" id="pick" role="group" aria-label="Situaciones"></div>
+<div class="rec" id="rec" aria-live="polite"></div>
+<div class="tw" style="margin-top:24px"><table>
+<thead><tr><th>Criterio</th><th>Qué preguntarte</th></tr></thead>
+<tbody id="crit"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="docentes"><div class="wrap two">
+<div>
+<h2>Recomendaciones para docentes y para el Tec</h2>
+<p class="mut">Hoy cada estudiante decide por su cuenta hasta dónde usar la IA. A nivel nacional, más del 76% de los universitarios no conoce ninguna normativa de su escuela sobre el tema (SEP, 2025).</p>
+</div>
+<ol class="steps" id="doc"></ol>
+</div></section>
+
+<section class="band alt" id="fuentes"><div class="wrap">
+<h2>Fuentes</h2>
+<ul id="src" style="padding-left:20px;margin:0"></ul>
+</div></section>
+
+<footer><p class="small" style="max-width:none">Mateo Estevane Gómez Trejo y Oliver Alejandro Zavala Soto · Taller de Investigación 2 · Instituto Tecnológico de Ciudad Victoria</p><p class="small" style="max-width:none">Guía elaborada como producto de la investigación “La IA generativa como herramienta en el proceso de aprendizaje de los estudiantes de ISC”, Instituto Tecnológico de Ciudad Victoria. Información de modelos revisada en diciembre de 2026.</p></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const usos=[[10,'Pedirle la tarea completa'],[24,'Copiar código sin leerlo'],[38,'Que arregle tu error sin explicarte'],[50,'Pedir código y luego estudiarlo'],[62,'Pedir una pista para seguir'],[76,'Que te explique un tema'],[90,'Que te haga preguntas de repaso']];
+$('spec').insertAdjacentHTML('beforeend',usos.map(([x,t],i)=>{const c=x<45?'var(--pink)':x<55?'#c88ad0':'var(--sky)';const side=i%2?'dn':'up';const l=Math.min(Math.max(x,12),88);return `<div class="it ${side}" style="left:${l}%"><span class="stem"></span><span class="dot" style="background:${c}"></span><div class="lab">${esc(t)}</div></div>`}).join(''));
+
+const regla=[['Que te explique un tema que no entendiste','Que te haga la tarea o el proyecto completo'],['Encontrar por qué falla tu código','Copiar código que no sabes cómo funciona'],['Ver otra forma de resolver algo que ya resolviste','Resolver un ejercicio antes de intentarlo tú'],['Que te haga preguntas para repasar antes de un examen','Contestar exámenes o actividades evaluadas'],['Entender documentación o mensajes de error','Escribir reportes que entregas como tuyos']];
+$('regla-t').innerHTML=regla.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+
+const steps=[['Intenta primero tú','Aunque sea 15 o 20 minutos. Lo que intentas y fallas es lo que más se aprende.'],['Pide una pista, no la respuesta','Que te diga en qué parte está el problema, no que lo arregle.'],['Lee el código línea por línea','Si algo no lo entiendes, pregúntale qué hace esa línea antes de usarlo.'],['Escríbelo tú','No copies y pegues: teclearlo te obliga a fijarte en cada parte.'],['Pruébalo y modifícalo','Cambia algo a propósito y predice qué va a pasar antes de correrlo.'],['Explícalo sin la IA','Si puedes explicarle tu código a un compañero, ya es tuyo.']];
+$('steps').innerHTML=steps.map(s=>`<li><div><h3>${esc(s[0])}</h3><p class="mut" style="margin:0">${esc(s[1])}</p></div></li>`).join('');
+
+const prompts=[['Para empezar cualquier chat','Actúa como mi tutor de programación: no me des respuestas completas, guíame con preguntas y pistas.'],['Entender un tema','Explícame qué es [la recursividad] como si fuera mi primer semestre, con un ejemplo sencillo. No me des código todavía.'],['Atorado en un ejercicio','Estoy resolviendo este ejercicio: [pégalo]. No me des la solución; dame solo una pista para el siguiente paso.'],['Encontrar un error','Mi código da este error: [pégalo]. Dime en qué línea está el problema y por qué, pero déjame corregirlo a mí.'],['Revisar tu solución','Ya resolví esto así: [pégalo]. ¿Qué se puede mejorar y por qué?'],['Repasar para un examen','Hazme 5 preguntas sobre [estructuras de datos], una por una, y dime si mi respuesta está bien antes de pasar a la siguiente.']];
+$('pr').innerHTML=prompts.map((p,i)=>`<div class="card"><span class="k">${esc(p[0])}</span><q>“${esc(p[1])}”</q><button type="button" data-i="${i}">Copiar</button></div>`).join('');
+$('pr').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(prompts[b.dataset.i][1]);b.textContent='Copiado'}catch(_){b.textContent='Selecciónalo y cópialo'}setTimeout(()=>{b.textContent='Copiar'},1800)});
+
+const senales=['Entregas código que no podrías explicarle a tu maestro.','Abres la IA antes de leer bien el problema.','Sin internet no sabrías ni por dónde empezar un ejercicio que ya “hiciste”.','Sientes que entiendes un tema, pero en el examen no te sale.','Copias y pegas sin leer lo que te dio.'];
+$('checks').innerHTML=senales.map((s,i)=>`<li><label><input type="checkbox" id="sen${i}"><span>${esc(s)}</span></label></li>`).join('');
+const upd=()=>{const n=document.querySelectorAll('#checks input:checked').length;$('cnt').textContent=`${n} de 5`;const f=$('barfill');f.style.width=(n*20)+'%';f.style.background=n>=2?'var(--pink)':'var(--sky)';$('verdict').textContent=n===0?'Marca las señales que te pasan.':n===1?'Vas bien. Solo cuida que no se vuelva costumbre.':'Con dos o más, conviene cambiar cómo la usas: empieza por los pasos y los prompts de arriba.'};
+$('checks').addEventListener('change',upd);
+
+const fam=[['Anthropic · Claude','Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5','Programación, proyectos largos y explicar código con detalle','claude.ai, app y Claude Code'],['OpenAI · ChatGPT','Familia GPT-5','Uso general, razonamiento y código; es el más usado por estudiantes','chatgpt.com y app'],['Google · Gemini','Gemini Pro y Flash','Leer documentos o PDFs muy largos, imágenes y video; integrado con Google','gemini.google.com, app y Android'],['GitHub · Copilot','Usa modelos de varias empresas','Autocompletar y explicar código dentro del editor','VS Code y JetBrains; gratis para estudiantes verificados'],['DeepSeek','DeepSeek V4','Código y razonamiento a muy bajo costo; tiene versiones abiertas','chat.deepseek.com o descargado'],['Modelos abiertos','Llama (Meta), Qwen (Alibaba) y otros','Correr la IA en tu computadora, sin internet','Ollama o LM Studio']];
+$('fam').innerHTML=fam.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join('')}</tr>`).join('');
+
+const sit=[['tema','Entender un tema',['Cualquier chat, versión gratis','ChatGPT, Gemini o Claude con su modelo por defecto bastan. No necesitas el más caro para que te expliquen algo.'],'Pide ejemplos y luego explícalo tú con tus palabras para ver si quedó claro.'],
+['dificil','Un problema difícil de lógica o algoritmos',['Activa el modo de razonamiento','Usa el botón de “pensar” o “razonar” del chat. Tarda más, pero falla menos en problemas de varios pasos.'],'Pide el razonamiento, no solo el resultado, y compáralo con tu intento.'],
+['error','Depurar o entender código',['Copilot en el editor o un chat','GitHub Copilot ve tu código ahí mismo y es gratis con el GitHub Student Developer Pack. En un chat, pega el error completo y el fragmento donde ocurre.'],'Pídele que te diga dónde está el error, no que lo corrija.'],
+['proyecto','Un proyecto grande con muchos archivos',['El modelo más capaz de alguna familia','Claude Opus o Sonnet, la versión más alta de GPT-5 o Gemini Pro manejan mejor mucho código a la vez. Las herramientas tipo agente pueden editar varios archivos solas.'],'Aquí es donde más fácil la IA hace todo por ti. Revisa y entiende cada cambio antes de aceptarlo.'],
+['largo','Leer un PDF o documentación larga',['Un modelo con contexto largo','Gemini y Claude aceptan documentos muy largos. Pide primero un resumen y luego pregunta por partes.'],'Verifica las citas y los datos en el documento original: a veces inventan.'],
+['privado','Sin internet o con datos privados',['Un modelo abierto en tu computadora','Llama, Qwen o DeepSeek con Ollama o LM Studio. Son menos capaces, pero tus datos no salen de tu máquina.'],'Nunca pegues contraseñas ni datos personales en un chat en línea.'],
+['gratis','No quiero pagar',['Las versiones gratuitas','Todos los chats tienen versión gratis con límite de mensajes al día. Si se te acaba en uno, cambia a otro. Copilot es gratis para estudiantes verificados.'],'Para aprender no necesitas pagar: el modelo gratis explica igual de bien.']];
+$('pick').innerHTML=sit.map((s,i)=>`<button type="button" id="sit-${s[0]}" aria-pressed="${i===0}" data-i="${i}">${esc(s[1])}</button>`).join('');
+const show=i=>{const s=sit[i];$('rec').innerHTML=`<h3>${esc(s[2][0])}</h3><p>${esc(s[2][1])}</p><p class="warn" style="margin:0"><b>Para aprender:</b> ${esc(s[3])}</p>`;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.i==i)))};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(0);
+
+const crit=[['Calidad','¿El problema es difícil? Solo entonces vale la pena el modelo más capaz o el modo de razonamiento.'],['Velocidad','¿Necesitas respuestas rápidas para dudas cortas? Un modelo ligero contesta al instante.'],['Costo','¿La versión gratis te alcanza? Para la escuela, casi siempre sí.'],['Contexto','¿Vas a pegar mucho texto o código? Busca un modelo que acepte documentos largos.'],['Privacidad','¿Hay datos personales o del trabajo? No los pegues en línea; usa un modelo local.'],['Dónde lo usas','¿Programas en VS Code? Un asistente en el editor te ahorra copiar y pegar.']];
+$('crit').innerHTML=crit.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+
+const doc=[['Decir en cada materia qué uso se permite','Por ejemplo: sí para entender temas, no para entregar el código de la práctica.'],['Evaluar también sin IA','Una pregunta oral o un ejercicio corto en clase muestra si el estudiante entiende lo que entregó.'],['Pedir que expliquen su código','Revisar el proceso, no solo el resultado final.'],['Enseñar a usarla bien','Una sesión al inicio del semestre sobre cómo pedir explicaciones y pistas en lugar de respuestas.'],['Crear lineamientos del Tec','Reglas claras sobre el uso de IA ayudarían a alumnos y maestros por igual.']];
+$('doc').innerHTML=doc.map(s=>`<li><div><h3>${esc(s[0])}</h3><p class="mut" style="margin:0">${esc(s[1])}</p></div></li>`).join('');
+
+const src=[['Bastani, H. et al. (2025). Generative AI without guardrails can harm learning. PNAS, 122(26).','https://doi.org/10.1073/pnas.2422633122'],['Prather, J. et al. (2024). The widening gap: The benefits and harms of generative AI for novice programmers. ICER ’24.','https://doi.org/10.1145/3632620.3671116'],['Kazemitabaar, M. et al. (2023). Studying the effect of AI code generators on supporting novice learners in introductory programming. CHI ’23.','https://doi.org/10.1145/3544548.3580919'],['Gerlich, M. (2025). AI tools in society: Impacts on cognitive offloading and the future of critical thinking. Societies, 15(1), 6.','https://doi.org/10.3390/soc15010006'],['SEP (2025). Encuesta Nacional sobre Usos y Percepciones de la IA Generativa en la Educación Superior (ENIAG 2025).',''],['LMArena: comparativa de modelos votada por usuarios.','https://lmarena.ai'],['Artificial Analysis: comparativa de calidad, velocidad y precio de modelos.','https://artificialanalysis.ai'],['GitHub Education: Copilot gratis para estudiantes.','https://github.com/education']];
+$('src').innerHTML=src.map(s=>`<li style="margin-bottom:8px">${esc(s[0])}${s[1]?` <a href="${esc(s[1])}">${esc(s[1].replace('https://',''))}</a>`:''}</li>`).join('');
+}
+</script>
+</body>
+</html>
